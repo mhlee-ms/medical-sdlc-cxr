@@ -51,9 +51,10 @@ timeout-minutes: 30
 
 ## Task
 
-1. Determine the research date:
-   - Use `REQUESTED_DATE` when it is a valid `YYYY-MM-DD` value.
-   - Otherwise use yesterday's date in `Asia/Seoul`, because the current day's publication metadata may be incomplete.
+1. Determine the research date. The requested date for this run is: `${{ github.event.inputs.date }}`
+   - If that value is a valid `YYYY-MM-DD` date, it **is** the research date. Use it exactly, even if it is long
+     past; do not substitute today or yesterday.
+   - Only when it is empty, use yesterday's date in `Asia/Seoul`, because the current day's publication metadata may be incomplete.
 2. Use `query-medical-db` several times to understand the masked dataset: columns, cohort size, diagnoses, demographics, and imaging characteristics.
 3. Based on the observed dataset, author a broad search query yourself. Do not reuse a fixed query from the repository. Keep it to a few words, because it is matched against titles and abstracts.
 4. Call `search-papers` first with the research date as both `startDate` and `endDate`. It searches Nature, Nature Medicine, Nature Communications, Nature Biomedical Engineering, npj Digital Medicine, The Lancet Digital Health, Radiology, Radiology: Artificial Intelligence, European Radiology and Medical Image Analysis through OpenAlex, and MICCAI, IPMI, CVPR, NeurIPS and ICLR through arXiv, then returns one deduplicated list newest first.
