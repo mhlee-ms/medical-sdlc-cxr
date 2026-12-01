@@ -17,6 +17,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 # 병합이 연달아 들어와도 마지막 것만 배포하면 된다.
 concurrency:
@@ -33,15 +34,35 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tools/build_dashboard.py --check && python3 tools/build_dashboard.py
       # CXR Lens(/cxr/)는 별도 워크플로가 만든다. 대시보드만 다시 배포하면 사라지므로
-      # 마지막으로 만든 사이트를 캐시에서 되살려 함께 올린다. 아직 없으면 그냥 건너뛴다.
+      # 마지막으로 만든 사이트를 캐시에서 되살려 함께 올린다.
       - uses: actions/cache/restore@v4
         with:
           path: site/cxr
           key: cxr-site-latest
           restore-keys: cxr-site-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # Actions 캐시는 7일간 쓰이지 않으면 GitHub 가 지운다. 그 뒤 대시보드만 배포하면 /cxr/ 가
+      # 사라지므로, CXR Lens 를 한 번이라도 성공시킨 저장소라면 CXR Lens 를 다시 돌린다.
+      # CXR Lens 는 대시보드와 /cxr/ 를 함께 만들어 배포하므로 이 실행은 배포하지 않는다.
+      # (아직 CXR Lens 를 돌린 적 없는 새 저장소는 대시보드만 배포한다.)
+      - name: Rebuild CXR Lens when its cached site has expired
+        id: cxr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+        run: |
+          if [ -f site/cxr/index.html ]; then exit 0; fi
+          ever=$(gh run list --repo "$REPO" --workflow cxr-lens.yml --status success --limit 1 --json databaseId --jq 'length')
+          if [ "$ever" = "0" ]; then echo "CXR Lens has never run here; deploying the dashboard alone."; exit 0; fi
+          gh workflow run cxr-lens.yml --repo "$REPO" --ref "$REF"
+          echo "rebuild=true" >> "$GITHUB_OUTPUT"
+          echo "CXR Lens site cache expired; dispatched CXR Lens to rebuild and deploy dashboard + /cxr/." | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: steps.cxr.outputs.rebuild != 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.cxr.outputs.rebuild != 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - id: deploy
+      - if: steps.cxr.outputs.rebuild != 'true'
+        id: deploy
         uses: actions/deploy-pages@v4
