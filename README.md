@@ -17,7 +17,7 @@ PR에서 승인합니다.
 
 ```mermaid
 flowchart TD
-    A["매일 00:00 UTC<br/>Daily paper recommendations"] --> B["PR: recommended/{date}/<br/>논문별 paper.md + 관련성 README"]
+    A["수동 실행 · 선택: 매일 크론<br/>Daily paper recommendations"] --> B["PR: recommended/{date}/<br/>논문별 paper.md + 관련성 README"]
     B -->|자동 머지| C["이슈 등록<br/>Paper analysis request 템플릿"]
     C -->|등록 즉시| D["Paper probing"]
     D --> E["PR: 본문에 probing 리포트<br/>파일은 analysis/{issue}/plan.md<br/>라벨 probing-&lt;issue&gt;"]
@@ -32,7 +32,7 @@ flowchart TD
 
 | 단계 | 워크플로 | 트리거 | 산출물 |
 |---|---|---|---|
-| 1. 수집 | `daily-paper-recommendations.md` | 매일 크론 · 수동 | `recommended/{date}/` |
+| 1. 수집 | `daily-paper-recommendations.md` | 수동 · 선택: 매일 크론 (SETUP.md) | `recommended/{date}/` |
 | 2. probing | `paper-probing.md` | 이슈 등록 | PR 본문 리포트 + `analysis/{issue}/plan.md` |
 | 3. 딥다이브 | `paper-deep-dive.md` | probing PR 머지 | `analysis/{issue}/` |
 | 4. 검증 | `analysis-verification.md` | 3단계 완료 · 수동 | `checks` 기록 + PR 리뷰 |
@@ -108,7 +108,7 @@ LLM은 `llm_reader` 역할로 `llm.hospital` 뷰만 읽습니다. 이름과 주�
 2. Settings → Pages → Source를 **GitHub Actions** 로 지정
 3. Actions → **Setup check** 실행 (DB·Pages 설정 자동 점검)
 
-Secret `LLM_DB_PASSWORD` 는 선택입니다(없으면 기본값). 매일 자동 수집은 꺼져 있으며, 켜는 방법은 SETUP.md 에 있습니다.
+Secret `LLM_DB_PASSWORD` 는 선택입니다(없으면 기본값). 매일 자동 수집은 템플릿에서 꺼져 있으며, 켜는 방법은 SETUP.md 에 있습니다.
 
 대시보드는 병합될 때마다 다시 만들어져 `https://<사용자>.github.io/<저장소>/` 로
 배포됩니다. Pages는 public 저장소이거나 유료 플랜의 private 저장소여야 동작합니다.
