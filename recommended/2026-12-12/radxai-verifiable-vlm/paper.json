@@ -1,0 +1,22 @@
+{
+  "id": "radxai-verifiable-vlm",
+  "title": "RadXAI: Evidence-Grounded and Verifiable Reasoning for Medical VLMs Using Radiology Data",
+  "authors": [
+    "Shahira K. C.",
+    "Abhimanyu Prajapati",
+    "Sai Jagarlamudi",
+    "Sagar Bisht",
+    "Koleti Yashwanth Chowdary",
+    "C. Krishna Mohan"
+  ],
+  "venue": "NeurIPS",
+  "year": 2026,
+  "source": "arXiv",
+  "url": "http://arxiv.org/abs/2612.14150v2",
+  "abstract": "Vision Language Models (VLMs) have extensive clinical applications, resulting in an increasing demand for medical VLMs. Despite their promising results, VLMs are susceptible to hallucinations that are clinically dangerous and poorly captured by text generation metrics. Retrieval augmented generation (RAG) helps in reducing hallucinations by incorporating relevant external knowledge during the autoregressive generation process. In this work, we use Visual RAG (VRAG) on the CheXpert Plus corpus with LLaVA 1.5-7B as the backbone, and measure hallucination directly through a controlled probing protocol. This framework takes an X-ray image as input to perform visual question answering (VQA) and medical report generation alongside mitigating hallucinations in the VLMs. LLaVA is first finetuned on frontal chest X-ray images paired with their raw reports, and then trained for VRAG. VQA test pairs are automatically constructed from the radiology reports, and three models are evaluated: a base model, a domain adapted model, and a VRAG finetuned model. All are evaluated under three retrieval conditions: no retrieval, VRAG retrieval, and a random-retrieval control. On CheXpert Plus, V-RAG finetuning with retrieval raises finding level precision from 0.549 to 0.844 and MCC from +0.159 to +0.472, corresponding to a reduction in the hallucination rate from 45.1% to 15.6%; the ordering no-retrieval < random < VRAG holds for both trained models on CheXpert Plus, MIMIC-CXR and IU X-Ray datasets. We found that retrieval relevance with visual grounding drives hallucination reduction. The generated reports are further grounded visually using MAIRA-2, which localizes the image region of each finding so that human evaluators can verify the reports in an interactive application we developed. We further use Reinforcement Learning with Verifiable Reward (RLVR) to reason about when retrieval is worth invoking.",
+  "axes": ["환각 억제", "병변 위치 근거 제시"],
+  "takeaway": "유사 영상·보고서를 검색해 붙이는 Visual RAG로 흉부 X선 VLM의 소견 단위 환각률을 45.1%에서 15.6%로 낮추고, 소견별 영상 위치를 표시해 사람이 검증할 수 있게 했다.",
+  "relevance": "우리 코호트는 272건 전 건에 영상, 보고서 본문, 소견 라벨이 함께 있고 정상 145건 대비 이상 소견 127건으로 소견 단위 정밀도를 따로 점검할 수 있는 구성입니다. 라벨 가짓수가 다양하고(침윤, 무기폐, 결절, 삼출 등) 다중 라벨도 있어 보고서에 없는 소견을 만들어내는 환각을 라벨과 대조하는 점검 설계가 가능합니다. 또한 소견별 위치 표시는 우리 Grad-CAM 히트맵 검토 흐름과 같은 목적입니다.",
+  "caveat": "이 연구는 CheXpert Plus, MIMIC-CXR, IU X-Ray 공개 데이터에서의 벤치마크이며 판독자 연구나 임상 코호트 검증은 없습니다. 우리 272건은 합성 영상이어서 검색 증강이 실제 병원 영상에서도 같은 환각 감소를 주는지, 판독 시간이나 판독자 정확도가 개선되는지는 확인할 수 없습니다.",
+  "check": "우리 보고서 본문에서 소견 단위 정밀도를 라벨 기준으로 계산했을 때, 모델이 다중 라벨 사례와 AP 촬영에서 라벨에 없는 소견을 더 자주 만들어내는가?"
+}
