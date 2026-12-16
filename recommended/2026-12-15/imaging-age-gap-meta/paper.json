@@ -1,0 +1,15 @@
+{
+  "id": "imaging-age-gap-meta",
+  "title": "Imaging-based biological age gap and risk of mortality and incident diseases: a systematic review and meta-analysis",
+  "authors": ["Shuangyu Li", "Boyi Wang", "Enuo CUI", "Danyang Zhang", "Lijun Jin", "Huan Wang", "Yan Zhang", "Wei Li", "沙宪政", "Juan Su", "Xiran Jiang"],
+  "venue": "npj Digital Medicine",
+  "year": 2026,
+  "source": "OpenAlex",
+  "url": "https://doi.org/10.1038/s41746-026-03472-x",
+  "abstract": "Artificial intelligence-derived imaging ageing clocks enable estimation of biological ageing from medical images. Yet meta-analytic quantification of the associations between imaging age gaps and both mortality and incident age-related diseases across multiple organs remains lacking. This study synthesised 40 eligible reports, of which 21 contributed to the meta-analysis. Meta-analyses showed that each 5-year increase in imaging age gap was associated with a higher hazard of all-cause mortality (HR 1.31, 95% CI 1.19–1.44), although heterogeneity was substantial (I ² = 96.3%), with organ type and sample size contributing to heterogeneity. For cancer-specific mortality, the pooled HR was 1.06 (95% CI 0.96–1.18). Higher imaging age gaps were associated with incident dementia, stroke, heart failure, diabetes and hypertension, but not Parkinson’s disease. Imaging age gaps may support non-invasive risk stratification and long-term health management, but clinical translation requires standardisation, diverse external validation, interpretability, and evidence of clinical utility and equity.",
+  "axes": ["기관 간 일반화", "기회적 선별"],
+  "takeaway": "영상 기반 생물학적 나이 격차가 5년 커질 때마다 전체 사망 위험이 1.31배(95% CI 1.19–1.44) 높았지만, 연구 간 이질성이 매우 컸다(I² 96.3%).",
+  "relevance": "우리 코호트는 연령이 9–87세로 넓고 평균 51.5세, 여성 136건으로 성별이 균형적이어서 나이·성별 하위군별 영상 소견 분포를 볼 수 있습니다. 정상 145건과 이상 소견 127건이 섞여 있어 연령 분포가 소견 유무와 어떻게 연결되는지 코호트 수준에서 점검할 수 있습니다.",
+  "caveat": "이 메타분석은 사망과 질병 발생 같은 추적 결과를 다루는데, 우리 데이터에는 추적 결과가 없고 영상이 합성이라 나이 격차의 예후 가치는 확인할 수 없습니다.",
+  "check": "우리 흉부 X선에서 모델이 추정한 나이와 실제 나이의 차이가 이상 소견 유무나 기관별로 체계적으로 달라지는가?"
+}
