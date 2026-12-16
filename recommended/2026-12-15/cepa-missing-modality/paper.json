@@ -1,0 +1,15 @@
+{
+  "id": "cepa-missing-modality",
+  "title": "Context-Aware Generative Imputation for Robust Multimodal Learning in Missing Modality Scenarios",
+  "authors": ["Jungwon Choi", "Juho Lee"],
+  "venue": "NeurIPS",
+  "year": 2026,
+  "source": "arXiv",
+  "url": "http://arxiv.org/abs/2612.07894v1",
+  "abstract": "Multimodal models often suffer from missing data modalities due to acquisition costs, privacy constraints, or sensor failures, leading to severe performance degradation. Existing approaches based on shared representations or expert routing struggle when modality-specific information is absent. When a modality is unobserved, the target representation is not uniquely identifiable, making naive latent prediction prone to degenerate or collapsed solutions. We propose Cross-modal Embedding Prediction and Alignment (CEPA), a framework that addresses missing modalities through task-driven latent representation imputation rather than raw input synthesis. CEPA employs masked representation learning with data-driven masking patterns and a context-conditional distribution alignment objective that stabilizes latent prediction and mitigates representation collapse. We evaluate CEPA on the MIMIC multimodal benchmark spanning EHR time-series, chest X-rays, and radiology reports, across three clinical prediction tasks under controlled missing-modality patterns, and on the CMU-MOSEI sentiment benchmark. CEPA achieves comparable or better performance than prior missing-modality methods, with ablations confirming the contribution of adaptive masking and context-conditional alignment. Code is available at https://github.com/jungwon-choi/CEPA.",
+  "axes": ["다중 모달 결측"],
+  "takeaway": "흉부 X선, 보고서, EHR 중 일부 모달리티가 없어도 잠재 표현을 보완하는 CEPA가 기존 결측 대응 방법과 같거나 더 나은 성능을 보였다.",
+  "relevance": "우리 코호트는 영상, 보고서 본문, 임상 정보, 소견 라벨이 함께 있는 구조라 보고서나 임상 정보가 빠진 상황을 시뮬레이션해 볼 수 있습니다. 또한 방문 유형(외래 84, 입원 74, 원격 62, 응급 52건)에 따라 기록 완성도가 달라질 수 있어 결측 패턴을 코호트 수준에서 확인할 만합니다.",
+  "caveat": "이 연구는 MIMIC 벤치마크의 방법론 결과이며 임상 코호트나 판독자 연구가 없습니다. 우리 데이터의 실제 결측 비율과 결측이 임상적으로 무작위인지는 이 논문으로 확인할 수 없습니다.",
+  "check": "우리 코호트에서 보고서나 임상 정보를 인위적으로 가렸을 때 영상 단독 소견 분류 성능이 AP 촬영이나 특정 기관에서 더 크게 떨어지는가?"
+}

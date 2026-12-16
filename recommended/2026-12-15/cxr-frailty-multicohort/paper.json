@@ -1,0 +1,15 @@
+{
+  "id": "cxr-frailty-multicohort",
+  "title": "Development and multi-cohort validation of frailty screening from chest radiographs using deep learning",
+  "authors": ["Sunghwan Ji", "S.O. Park", "Kiduk Kim", "Namkug Kim", "Joonseo Oh", "Sangah Park", "Geon Young Jang", "Eunju Lee", "Ji Yeon Baek", "Il‐Young Jang"],
+  "venue": "npj Digital Medicine",
+  "year": 2026,
+  "source": "OpenAlex",
+  "url": "https://doi.org/10.1038/s41746-026-03567-5",
+  "abstract": "Frailty screening is critical for prevention but limited by resource-intensiveness; existing AI focuses on chronological age rather than direct assessment. We developed CXR-Frailty, a deep learning model to assess multidimensional frailty from routine chest radiographs. Following development using Clinical Frailty Scale ( n = 11,987) and fine-tuning on Comprehensive Geriatric Assessment ( n = 1358) data, the model achieved an AUROC of 0.845 (95% CI 0.775–0.896) for frailty detection (Frailty index ≥ 0.25). Predicted frailty correlated with geriatric parameters, such as sarcopenia, low grip strength, and cognitive impairment. Importantly, subdomain-specific outputs (e.g., mobility, cognition, nutrition) corresponded to objective clinical measures, supporting interpretability. In independent ( n = 5932) and MIMIC-IV ( n = 7988) cohorts, CXR-Frailty predicted mortality (age and sex-adjusted HRs 2.96 and 1.98, respectively) and outperformed a chronological age-based model (CXR-Age). By directly assessing the frailty, CXR-Frailty enables opportunistic, scalable screening within clinical workflows, facilitating timely, targeted interventions to promote healthy aging.",
+  "axes": ["기관 간 일반화", "기회적 선별"],
+  "takeaway": "일상 흉부 X선만으로 노쇠를 AUROC 0.845로 선별하고, 독립 코호트와 MIMIC-IV에서 사망률까지 예측해 연령 기반 모델보다 우수했다.",
+  "relevance": "우리 코호트는 272건(153명)에 연령 9–87세, 평균 51.5세이며 65세 이상이 57건, 75세 이상이 27건으로 고령 하위군이 존재합니다. 5개 기관(기관당 48–62건)에서 온 영상이라 기관 간 일반화 점검 설계가 가능하고, PA 184건과 AP 88건이 섞여 있어 촬영 자세에 따른 성능 차이도 볼 수 있습니다.",
+  "caveat": "우리 데이터에는 노쇠 척도, 근감소증, 악력, 사망률 같은 결과 변수가 없고 영상이 합성이어서 이 모델의 노쇠 예측이나 예후 가치를 확인할 수 없습니다.",
+  "check": "우리 흉부 X선의 고령 하위군(65세 이상)에서 연령 대비 예측이 어긋나는 사례가 AP 촬영이나 특정 기관에 몰려 있는가?"
+}
