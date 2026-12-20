@@ -1,0 +1,21 @@
+{
+  "id": "ai-triage-workload-saved",
+  "title": "Workload saved by AI triage and rule-out tools: a cross-domain analysis and prevalence-anchored reporting standard",
+  "authors": [
+    "Koichiro Yuji",
+    "Wakako Yuji"
+  ],
+  "venue": "npj Digital Medicine",
+  "year": 2026,
+  "source": "OpenAlex",
+  "url": "https://doi.org/10.1038/s41746-026-03711-1",
+  "abstract": "AI triage and rule-out tools remove cases from human review but report the resulting offload in incompatible currencies. Harmonising five tools across four clinical domains, we separate safe offload (19.6–67.9 evaluations averted per 100 processed) from false-negative offload, the cases wrongly removed, which made up 0–5.9% of everything removed (none observed in one tool) and is reported inconsistently. We propose a prevalence-anchored, safety-paired reporting standard.",
+  "axes": [
+    "유병률 의존 성능",
+    "오진 안전성"
+  ],
+  "takeaway": "AI 분류·배제 도구의 업무량 절감은 유병률을 기준으로 안전한 절감(100건당 19.6–67.9건)과 잘못 제외된 위음성 절감(제외 건의 0–5.9%)을 함께 보고해야 한다.",
+  "relevance": "우리 코호트는 272건 중 정상 145건(약 53%), 이상 127건으로 정상 비율이 높아 배제(rule-out) 용도를 가정한 업무량 절감 추정이 가능합니다. 또한 5개 기관에서 기관당 48–62건이고 PA 184건·AP 88건이 섞여 있어 유병률과 촬영 조건별 차이를 나눠 볼 수 있습니다.",
+  "caveat": "이 논문은 흉부 X선 전용이 아니며 5개 도구를 교차 분석한 것으로, 합성 영상 코호트로는 실제 운영 환경의 유병률이나 위음성 제외의 임상 결과를 확인할 수 없습니다.",
+  "check": "우리 코호트의 정상 비율을 기준으로 모델이 정상으로 제외한 건 중 결절·기흉 등 중요 소견이 놓친 비율은 기관·촬영 방식별로 얼마인가?"
+}
