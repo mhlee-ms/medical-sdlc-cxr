@@ -1,0 +1,15 @@
+{
+  "id": "clinical-ai-monitoring-sociotechnical",
+  "title": "People, records, and pipelines: rethinking clinical AI monitoring",
+  "authors": ["Eptehal Nashnoush", "Benjamin Fine", "Mohamed Abdalla"],
+  "venue": "npj Digital Medicine",
+  "year": 2026,
+  "source": "OpenAlex",
+  "url": "https://doi.org/10.1038/s41746-026-03550-0",
+  "abstract": "Approaches to monitoring clinical AI have focused largely on model-level metrics. This Perspective argues that AI tool monitoring is fundamentally sociotechnical: it depends on the clinicians who use the tool and those who monitor it, the records that serve as its reference standard, and the local workflows that determine what the pipeline sees. We sketch directions across these three layers, drawing on mechanisms already established in clinical governance, such as procedure-based privileging and morbidity-and-mortality review.",
+  "axes": ["배포 후 모니터링", "참조표준 신뢰성"],
+  "takeaway": "임상 AI 모니터링은 모델 지표만으로는 부족하며, 사용·감시하는 임상의, 참조표준이 되는 진료 기록, 현장 워크플로를 함께 관리해야 한다고 주장합니다.",
+  "relevance": "우리 합성 코호트 272건은 판독 상태가 final 76건, addendum 70건, preliminary 68건, amended 58건으로 섞여 있습니다. 어느 상태의 판독을 AI 성능 평가의 참조표준으로 삼을지 정해야 하므로, 기록 계층에 대한 이 논문의 문제 제기와 직접 맞물립니다.",
+  "caveat": "실증 결과가 없는 Perspective이며, 우리 데이터에는 판독 수정 전후의 내용 이력이나 AI 사용 기록이 확인되지 않아 제안의 효과를 검증할 수 없습니다.",
+  "check": "preliminary 판독을 제외하거나 판독 상태별로 층화하면 우리 모델의 민감도·특이도 추정이 얼마나 달라지는가?"
+}
