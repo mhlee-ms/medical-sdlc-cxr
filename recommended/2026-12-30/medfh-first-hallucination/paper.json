@@ -1,0 +1,15 @@
+{
+  "id": "medfh-first-hallucination",
+  "title": "Where Medical Responses First Go Wrong: Logic-Threaded Semantic Tree for Hallucination Detection and Correction",
+  "authors": ["Haonan Qin", "Xiao Song", "Ruiying Chen", "Caifeng Shan", "Yuqi Fang"],
+  "venue": "ICLR",
+  "year": 2026,
+  "source": "arXiv",
+  "url": "http://arxiv.org/abs/2612.34602v1",
+  "abstract": "Hallucinations in clinical large vision-language model responses arise when claims are unsupported by medical images, patient context, or medical knowledge, and may further cascade toxically when subsequent claims depend on earlier erroneous statements. However, existing methods largely verify clinical claims independently, overlooking both inter-claim dependencies and the multimodal contextual evidence needed to assess each claim. To address these limitations, we propose MedFH, a unified framework for First-Hallucination-aware detection and correction. Specifically, MedFH explicitly models claim dependencies through logic threads over a unified semantic tree, which serves as a structural backbone for query and response sentences and claims. Building on this representation, MedFH subsequently verifies each claim against two complementary sources of evidence: grounding evidence obtained from external tools and predecessor evidence selected through logic threads. Based on the verification results, MedFH locates the first hallucinated claim and uses its direct logical successors as cascade proposals to guide revision from its source sentence onward. We also introduce MedLHallu-Bench, a multimodal benchmark for medical hallucination detection, first hallucination localization, and correction in radiology report generation and diagnostic reasoning. Experiments on MedLHallu-Bench show that MedFH consistently outperforms state-of-the-art baselines, and external evaluation further supports its effectiveness in correcting hallucinations in naturally generated responses. The code and data are available at: https://github.com/qin1122/MedFH",
+  "axes": ["판독문 근거 정합성", "합성 콘텐츠 검증"],
+  "takeaway": "생성 답변에서 처음 환각이 생긴 주장을 찾아 그에 의존하는 뒤 문장까지 고치는 MedFH가 자체 벤치마크에서 기존 방법보다 우수했다고 보고합니다.",
+  "relevance": "우리 코호트 272건 모두에 판독문이 있어, 판독문 문장을 영상 소견 라벨과 대조하는 오류 검출 실험의 재료가 됩니다. 고유한 판독문 본문은 184종입니다.",
+  "caveat": "우리 판독문은 한국어이며 문장 단위의 환각 정답 표시가 확인되지 않아, 첫 환각 위치 찾기 성능은 검증할 수 없습니다. 초록에는 임상의 판독 연구가 없습니다.",
+  "check": "외부 평가의 자연 생성 답변에서 영상 판독 오류는 얼마나 교정되었고, 원래 맞던 문장이 잘못 바뀐 비율은 얼마인가?"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "final-severity-alignment",
+  "title": "FinAl: Fine-grained Alignment for Detail-Preserving Medical Vision-Language Pretraining",
+  "authors": ["Jongsu Youn", "Dongyoung Lee", "JaeHyeong Bae", "Sang-Il Choi", "Sangtae Choi", "Dae Ung Jo", "Jongwon Choi"],
+  "venue": "NeurIPS",
+  "year": 2026,
+  "source": "arXiv",
+  "url": "http://arxiv.org/abs/2612.08819v1",
+  "abstract": "We present FinAl, a medical vision-language pretraining (VLP) framework for preserving fine-grained clinical information such as disease severity. Hard one-hot image-report supervision does not explicitly encode graded relationships among clinically related non-paired samples. FinAl converts within-batch similarity rankings of structured radiology reports into soft targets for global image-text alignment, assigning graded target probabilities to non-paired samples without requiring severity annotations during pretraining. We combine this objective with local alignment and adapt the global prediction temperature according to disagreement between image-image and report-report similarity rankings. In zero-shot severity grading on EdemaSeverity and three CAD-Chest subsets, FinAl achieves the lowest mean absolute error and highest quadratic weighted kappa among the compared models. FinAl also shows gains in severity-aware retrieval and frozen-encoder linear probing while remaining competitive on category-level retrieval.",
+  "axes": ["외부·세부 일반화"],
+  "takeaway": "판독문 유사도 순위를 부드러운 학습 목표로 쓰는 FinAl이 비교 모델 중 제로샷 중증도 분류 성능이 가장 좋았다고 보고합니다.",
+  "relevance": "우리 코호트에는 흉수 33건, 무기폐 32건, 부종 6건이 있고 판독문 34건에서 중증도·크기 관련 표현이 단순 단어 검색으로 확인됩니다. 소견 유무를 넘어 정도까지 구분하는지 탐색해 볼 수 있습니다.",
+  "caveat": "우리 데이터에는 중증도 등급 열이 없어 논문의 등급 분류 성능을 검증할 수 없습니다. 부종은 6건뿐이며 합성 데이터입니다.",
+  "check": "중증도 평가 데이터에서 촬영 방향(AP/PA)에 따른 성능 차이를 보고했는가?"
+}

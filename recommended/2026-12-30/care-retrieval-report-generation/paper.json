@@ -1,0 +1,15 @@
+{
+  "id": "care-retrieval-report-generation",
+  "title": "CARE: Clinically Aligned Retrieval Evidence for Consistent Radiology Report Generation",
+  "authors": ["Jintao Zhu", "Yi Gu", "Jiaxin Ma"],
+  "venue": "MICCAI",
+  "year": 2026,
+  "source": "arXiv",
+  "url": "http://arxiv.org/abs/2612.05878v1",
+  "abstract": "Automatic radiology report generation has the potential to assist radiologists by providing preliminary clinical descriptions. Despite recent progress in medical vision-language models, generated reports often contain factual inconsistencies and repetitive templated findings, indicating weak grounding to image evidence. Retrieval-augmented generation (RAG) improves grounding by conditioning on prior reports; however, existing end-to-end optimization suffers from representation inconsistency, as actively updated query representations diverge from stale historical keys. This mismatch destabilizes the retrieval space and disrupts supervision. We propose CARE (Clinically Aligned Retrieval Evidence), a multimodal framework introducing temporally coherent retrieval supervision. CARE maintains a shared memory queue populated by a slowly evolving momentum key encoder to ensure a stable representation space. We further introduce a disease-aware alignment objective that enforces diagnostic agreement between input images and retrieved reports to guide generation. Trained on IU-Xray and evaluated on the unseen MIMIC-CXR-RRG dataset, CARE significantly improves report quality. It nearly doubles clinical entity extraction performance in training-free adaptation settings and substantially reduces repetitive report collapse across multiple backbones. The source code is available at: https://github.com/Levii-zhu/CARE",
+  "axes": ["판독문 근거 정합성", "외부·세부 일반화"],
+  "takeaway": "진단 일치를 고려한 검색 근거를 쓰는 CARE가 학습에 쓰지 않은 데이터셋에서 판독문 품질을 높이고 반복적인 상투 문구를 줄였다고 보고합니다.",
+  "relevance": "우리 코호트는 5개 기관 272건이며 모두 판독문이 있고, 145건이 소견 없음입니다. 정상 판독의 비중이 커서 상투 문구 반복과 소견 누락을 기관별로 점검해 볼 수 있습니다.",
+  "caveat": "논문의 평가는 IU-Xray에서 MIMIC-CXR-RRG로의 이동이며, 한국어 판독문에서의 성능은 알 수 없습니다. 합성 데이터로는 실제 진료 효과를 확인할 수 없습니다.",
+  "check": "임상 개체 추출 성능의 향상이 드문 소견에서도 나타나는가, 그리고 영상의학과 의사의 평가가 있는가?"
+}
