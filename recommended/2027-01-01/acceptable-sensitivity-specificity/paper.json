@@ -1,0 +1,15 @@
+{
+  "id": "acceptable-sensitivity-specificity",
+  "title": "Participant-reported minimum acceptable sensitivity and specificity for artificial intelligence-based disease detection",
+  "authors": ["Jonghan Yu", "Jiseon Lee", "Mieun Kim", "Hyeonjin Cho", "Juhee Cho", "Dong Wook Shin", "Danbee Kang", "Hong Kwan Kim"],
+  "venue": "npj Digital Medicine",
+  "year": 2026,
+  "source": "OpenAlex",
+  "url": "https://doi.org/10.1038/s41746-026-03335-5",
+  "abstract": "Artificial intelligence (AI)-based diagnostic systems are increasingly integrated into clinical practice, yet the minimum diagnostic performance considered acceptable by patients and the public remains poorly understood. We conducted a nationwide survey of 1222 participants from the general population and a separate cohort of 106 long-term lung cancer survivors. Participants reported the maximum acceptable numbers of missed cases among 100 persons with disease and persons incorrectly classified as having disease among 100 persons without disease. These responses were converted to false-negative and false-positive fractions, from which minimum acceptable sensitivity and specificity were derived. Among 1328 participants, mean minimum acceptable sensitivity and specificity were both 0.90. Overall, 81.6% reported minimum acceptable sensitivity of at least 0.88, and 81.6% reported minimum acceptable specificity of at least 0.90, thereby exceeding the observed sensitivity of 0.874 and specificity of 0.895 reported for IDx-DR. In the combined analysis, cancer history was associated with higher minimum acceptable sensitivity and specificity after multivariable adjustment. These findings show that participants reported high minimum acceptable values for AI-based disease detection and support clear communication of diagnostic errors and predictive values in the intended-use population.",
+  "axes": ["성능 기준과 임상 수용성"],
+  "takeaway": "설문 참여자가 AI 질병 검출에 요구한 최소 민감도와 특이도는 평균 각각 0.90이었습니다.",
+  "relevance": "우리 코호트로 흉부 X선 모델의 민감도·특이도를 평가할 때 비교할 수용 기준의 참고점이 됩니다. 다만 기흉 12건, 결절 12건처럼 양성 수가 적어 0.90 충족 여부는 신뢰구간과 함께 봐야 합니다.",
+  "caveat": "설문 응답이며 의사의 임상 기준이나 흉부 X선에 특화된 기준이 아닙니다. 우리 데이터로는 환자 수용성을 확인할 수 없습니다.",
+  "check": "제시한 질환 상황과 설명 방식에 따라 요구 기준이 얼마나 달라졌는가?"
+}

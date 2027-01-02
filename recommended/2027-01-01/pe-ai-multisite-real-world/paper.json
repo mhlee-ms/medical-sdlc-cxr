@@ -1,0 +1,15 @@
+{
+  "id": "pe-ai-multisite-real-world",
+  "title": "Multi-site real-world performance of commercial AI for pulmonary and incidental pulmonary embolism detection",
+  "authors": ["Aawez Mansuri", "Mohammadreza Chavoshi", "Theo Dapamede", "Wasif Bala", "Beatrice Brown-Mulry", "Rohan Satya Isaac", "Bardia Khosravi", "Hanzhou Li", "Frank Li", "John Timothy Moon", "Chad J. Robichaux", "Dan I. G. Cohen-Addad"],
+  "venue": "npj Digital Medicine",
+  "year": 2026,
+  "source": "OpenAlex",
+  "url": "https://doi.org/10.1038/s41746-026-03418-3",
+  "abstract": "Pulmonary embolism (PE) is a leading cause of cardiovascular mortality, yet the real-world performance of FDA-cleared AI detection models remains incompletely characterized. We retrospectively evaluated two FDA-cleared AI algorithms from a single commercial platform (Aidoc Medical BriefCase)—one for PE triage on dedicated CT pulmonary angiography (CTPA; n = 30,678) and one for incidental PE (iPE) detection on routine contrast-enhanced CTs ( n = 37,191), across a 17-facility academic health system. Reference-standard labels were extracted from radiology reports using a validated LLM pipeline (97% accuracy, κ = 0.94). The PE model achieved 86.8% sensitivity and 99.1% specificity, with sensitivity declining from 99.3% for saddle emboli to 72.9% for subsegmental PE, and from 89.7% for acute to 65.3% for non-acute PE. The iPE model achieved 73.5% sensitivity and 99.8% specificity. Both models demonstrated lower sensitivity than FDA-clearance benchmarks while exceeding cleared specificity, with diminishing performance for peripheral and non-acute emboli mirroring known human reader limitations and underscoring the need for standardized post-market surveillance of AI-enabled medical devices.",
+  "axes": ["기관 간 실제 성능", "판독문 텍스트 활용"],
+  "takeaway": "17개 시설에서 평가한 상용 폐색전증 CT AI는 허가 당시 기준보다 민감도가 낮고 특이도가 높았으며, 말초성·비급성 색전에서 성능이 더 떨어졌습니다.",
+  "relevance": "우리 코호트는 5개 기관의 흉부 X선 272건이며 기관별 건수는 48–62건, 이상 소견 건수는 18–33건으로 구성이 다릅니다. 전 건에 판독문이 있어, 기관별·소견 하위군별 평가와 판독문 기반 라벨 점검의 설계를 참고할 수 있습니다.",
+  "caveat": "CT 폐색전증 연구이므로 수치를 흉부 X선에 옮길 수 없습니다. 우리 데이터는 합성이고 기관별 표본이 작아 기관 간 차이를 확증하기 어렵습니다.",
+  "check": "판독문에서 라벨을 뽑는 LLM 절차를 어떻게 검증했고, 기관별 성능 편차는 얼마였는가?"
+}
